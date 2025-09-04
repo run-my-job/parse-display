@@ -1,13 +1,10 @@
 name: CI
 
-on:
-  push:
-  pull_request:
-  schedule: [cron: "20 5 * * *"]
+on: push
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -23,11 +20,14 @@ jobs:
         run: cargo test --verbose
 
       - name: Build no-std
-        run: cargo build --verbose --target-dir=target/no-std --no-default-features
+        run: cargo build --verbose --target-dir=target/no-std 
+          --no-default-features
       - name: Build tests no-std
-        run: cargo test --verbose --target-dir=target/no-std --no-default-features --lib --tests --no-run
+        run: cargo test --verbose --target-dir=target/no-std 
+          --no-default-features --lib --tests --no-run
       - name: Run tests no-std
-        run: cargo test --verbose --target-dir=target/no-std --no-default-features --lib --tests
+        run: cargo test --verbose --target-dir=target/no-std 
+          --no-default-features --lib --tests
 
       - name: Clippy
         run: cargo clippy --features std --tests --lib -- -W clippy::all
@@ -43,4 +43,5 @@ jobs:
         run: cargo +stable test --verbose
       - uses: taiki-e/install-action@cargo-hack
       - name: Check msrv
-        run: cargo hack test --rust-version --workspace --all-targets --ignore-private
+        run: cargo hack test --rust-version --workspace --all-targets 
+          --ignore-private
